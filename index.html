@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1011" />
+<title>POCKET BLOCKS · Handheld Falling-Block Console</title>
+<meta name="description" content="POCKET BLOCKS is a text-free pocket falling-block console — a refined interactive 3D object built with Three.js. Play it right in your browser." />
+<link rel="canonical" href="https://guoyunfeifeifei.github.io/pocket-blocks-pages/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="POCKET BLOCKS" />
+<meta property="og:title" content="POCKET BLOCKS · Handheld Falling-Block Console" />
+<meta property="og:description" content="A text-free pocket falling-block console with real materials, live pixel LCD and a playable game — built with Three.js." />
+<meta property="og:url" content="https://guoyunfeifeifei.github.io/pocket-blocks-pages/" />
+<meta property="og:image" content="https://guoyunfeifeifei.github.io/pocket-blocks-pages/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="POCKET BLOCKS · Handheld Falling-Block Console" />
+<meta name="twitter:description" content="A text-free pocket falling-block console with real materials, live pixel LCD and a playable game — built with Three.js." />
+<meta name="twitter:image" content="https://guoyunfeifeifei.github.io/pocket-blocks-pages/og-cover.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23121b1d'/%3E%3Crect x='5' y='8' width='8' height='8' rx='2.4' fill='%23e5532f'/%3E%3Crect x='14' y='8' width='8' height='8' rx='2.4' fill='%23ece5d6'/%3E%3Crect x='23' y='8' width='8' height='8' rx='2.4' fill='%23efb23c'/%3E%3Crect x='14' y='17' width='8' height='8' rx='2.4' fill='%2346cdbf'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-68Gf-lbW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C-GsVr0Q.css">
+</head>
+<body>
+<div id="app" aria-label="POCKET BLOCKS 3D handheld falling-block console"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="ui">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="38" height="38">
+          <rect x="5" y="8" width="8" height="8" rx="2.3" fill="#e5532f"/>
+          <rect x="14" y="8" width="8" height="8" rx="2.3" fill="#efe8da"/>
+          <rect x="23" y="8" width="8" height="8" rx="2.3" fill="#efb23c"/>
+          <rect x="14" y="17" width="8" height="8" rx="2.3" fill="#46cdbf"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="eyebrow"><span>INTERACTIVE 3D OBJECT</span><span class="slash">/</span><span>PB—01</span></div>
+        <h1>POCKET <i>BLOCKS</i></h1>
+        <p>Handheld falling-block console <span class="dot-sep">·</span> <span class="sub-tail">text-free hardware concept</span></p>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <nav class="view-tabs glass" aria-label="Camera views">
+        <button class="view-tab active" data-view="hero" type="button" title="Hero view (1)"><span class="idx">01</span><span class="lbl">Hero</span></button>
+        <button class="view-tab" data-view="front" type="button" title="Front view (2)"><span class="idx">02</span><span class="lbl">Front</span></button>
+        <button class="view-tab" data-view="screen" type="button" title="Screen close-up (3)"><span class="idx">03</span><span class="lbl">Screen</span></button>
+        <button class="view-tab" data-view="rear" type="button" title="Rear view (4)"><span class="idx">04</span><span class="lbl">Rear</span></button>
+      </nav>
+      <button id="btnSound" class="sound-btn glass" type="button" aria-pressed="true" title="Sound on / off (M)">
+        <svg class="ico ico-on" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.3 9.2a4 4 0 0 1 0 5.6M17.9 6.7a7.6 7.6 0 0 1 0 10.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="ico ico-off" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="btn-label">Sound</span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="manual glass" aria-label="How to play">
+    <div class="manual-head">
+      <span class="led-line"></span>
+      <span class="manual-title">CONTROLS</span>
+      <span class="manual-mono">KEY MAP</span>
+    </div>
+    <ul class="manual-list">
+      <li><span class="keys"><kbd>←</kbd><kbd>→</kbd></span><span class="desc">Move left / right</span></li>
+      <li><span class="keys"><kbd>↓</kbd></span><span class="desc">Soft drop</span><span class="split"></span><span class="keys"><kbd>Space</kbd></span><span class="desc">Hard drop</span></li>
+      <li><span class="keys"><kbd>↑</kbd><kbd>X</kbd></span><span class="desc">Rotate clockwise</span></li>
+      <li><span class="keys"><kbd>Z</kbd></span><span class="desc">Rotate counter-clockwise</span></li>
+      <li><span class="keys"><kbd>C</kbd></span><span class="desc">Hold / swap piece</span></li>
+      <li><span class="keys"><kbd>Enter</kbd></span><span class="desc">Start / pause</span></li>
+      <li><span class="keys"><kbd>P</kbd><kbd>R</kbd></span><span class="desc">Pause / restart</span></li>
+      <li><span class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span><span class="desc">Camera views</span></li>
+    </ul>
+    <div class="manual-foot">Or tap the hardware keys directly.<br/>Drag to orbit · Scroll to zoom</div>
+  </aside>
+
+  <aside id="statusCard" class="status-card glass" data-state="demo" aria-live="polite">
+    <div class="status-head">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-title" id="statusTitle">Auto demo running</span>
+      <span class="status-tag" id="statusTag">DEMO</span>
+    </div>
+    <div class="status-sub" id="statusSub">Press an arrow key, or tap A / B to take over</div>
+    <div class="status-metrics">
+      <div class="metric"><span class="metric-label">Score</span><span class="metric-value" id="mScore">0</span></div>
+      <div class="metric"><span class="metric-label">Lines</span><span class="metric-value" id="mLines">0</span></div>
+      <div class="metric"><span class="metric-label">Level</span><span class="metric-value" id="mLevel">1</span></div>
+    </div>
+  </aside>
+
+  <div class="orbit-hint"><span class="mouse-ico" aria-hidden="true"></span>Drag empty space to orbit · Scroll to zoom</div>
+</div>
+
+<div id="tooltip" role="tooltip">
+  <div class="tt-row"><span class="tt-title"></span><span class="tt-tag"></span></div>
+  <div class="tt-sub"></div>
+</div>
+
+<div id="loading">
+  <div class="loader-brand">
+    <div class="loader-grid" aria-hidden="true">
+      <span style="--i:0;--c:#e5532f"></span><span style="--i:1;--c:#efb23c"></span><span style="--i:2;--c:#46cdbf"></span>
+      <span style="--i:3;--c:#efe8da"></span><span style="--i:4;--c:#e5532f"></span><span style="--i:5;--c:#efb23c"></span>
+      <span style="--i:6;--c:#46cdbf"></span><span style="--i:7;--c:#efe8da"></span><span style="--i:8;--c:#e5532f"></span>
+    </div>
+    <div class="loader-word">POCKET <i>BLOCKS</i></div>
+    <div class="loader-sub">Assembling the handheld…</div>
+  </div>
+</div>
+
+</body>
+</html>
